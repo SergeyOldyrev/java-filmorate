@@ -142,4 +142,41 @@ public class UserController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}/friends/{friendId}")
+    public ResponseEntity<?> addFriend(
+            @PathVariable Long id,
+            @PathVariable Long friendId
+    ) {
+        // 1. Проверяем, существует ли пользователь с id
+        User user = users.stream()
+                .filter(u -> u.getId().equals(id))
+                .findFirst()
+                .orElse(null);
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Пользователь не найден"));
+        }
+
+        // 2. Проверяем, существует ли друг с friendId
+        User friend = users.stream()
+                .filter(u -> u.getId().equals(friendId))
+                .findFirst()
+                .orElse(null);
+        if (friend == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Друг не найден"));
+        }
+
+        // 3. Добавляем друга (логика зависит от поля в модели User)
+        // Например, если в User есть List<Long> friends:
+        if (!user.getFriends().contains(friendId)) {
+            user.getFriends().add(friendId);
+            log.info("Друг с id={} добавлен пользователю с id={}", friendId, id);
+            return ResponseEntity.ok(Map.of("message", "Друг добавлен"));
+        } else {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Дружба уже установлена"));
+        }
+    }
 }
