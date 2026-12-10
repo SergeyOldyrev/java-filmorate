@@ -10,8 +10,8 @@ import java.util.Set;
 public class User {
     Long id;
     String email;
-    String login;
-    String name;
-    LocalDate birthday;
-    Set<Long> friends = new HashSet<>();
+    private String login;
+    private String name;
+    private LocalDate birthday;
+    private Set<Long> friends = new HashSet<>();
 }

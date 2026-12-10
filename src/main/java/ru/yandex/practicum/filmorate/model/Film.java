@@ -10,8 +10,8 @@ import java.util.Set;
 public class Film {
     Long id;
     String name;
-    String description;
-    LocalDate releaseDate;
-    Integer duration;
-    Set<Long> likes = new HashSet<>();
+    private String description;
+    private LocalDate releaseDate;
+    private Integer duration;
+    private Set<Long> likes = new HashSet<>();
 }
