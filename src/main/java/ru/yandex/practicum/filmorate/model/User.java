@@ -1,24 +1,17 @@
 package ru.yandex.practicum.filmorate.model;
 
-import jakarta.validation.constraints.Email;
 import lombok.Data;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
-/**
- * User.
- */
 @Data
 public class User {
-    private Long id;
-    @Email(message = "Некорректный email")
-    private String email;
-    private String login;
-    private String name;
-    private LocalDate birthday;
-
-    private List<Long> friends = new ArrayList<>(); // список ID друзей
-
+    Long id;
+    String email;
+    String login;
+    String name;
+    LocalDate birthday;
+    Set<Long> friends = new HashSet<>();
 }
